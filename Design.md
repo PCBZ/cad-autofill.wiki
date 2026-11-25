@@ -168,7 +168,7 @@ Sources: [Jev on OpenRouter](https://openrouter.ai/docs/guides/community/jev), [
 
 ## Data structure
 
-All modules share one shipment JSON, which is also the core of the Flow state. `header` feeds the form filler and `lines` feeds the Excel writer. `email` identifies the Gmail message the shipment came from. Every field has a `source` naming the document it came from (`bl`, `ci`, `emf`, `email` for the email body, or `human` for a value corrected at review), and `review` records what a person corrected or accepted after a validation failure. The field list is a first draft, to be finalized against the Candata screens and import template.
+All modules share one shipment JSON, which is also the core of the Flow state. `header` feeds the form filler and `lines` feeds the Excel writer. `email` identifies the Gmail message the shipment came from. Every field has a `source` naming the document it came from (`bl`, `ci`, `emf`, `email` for the email body, or `human` for a value corrected at review), and `review` records what a person corrected or accepted after a validation failure. For fields that more than one document gives (`bl_number`, `packages`, `gross_weight`, `consignee`), `found` holds what each document said, so the validator can compare them; `value` is the one the reconciler chose. Each validation issue has an `accepted` flag, set when a person accepted those exact values at review. The field list is a first draft, to be finalized against the Candata screens and import template.
 
 | Field | Source | Used for |
 | --- | --- | --- |

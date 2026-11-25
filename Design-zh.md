@@ -168,7 +168,7 @@ PDF 经 pymupdf 提取文字、由抽取 Crew 整理成 JSON 后，分类判断�
 
 ## 数据结构
 
-所有模块共用一份 shipment JSON，它也是 Flow 状态的主体：`header` 给填表模块，`lines` 给 Excel 模块，`email` 标明这票货来自哪封 Gmail 邮件。每个字段带 `source` 标明来自哪份单据（`bl`、`ci`、`emf`、取自邮件正文的 `email`，或复核时由人修正的 `human`），`review` 记录校验失败后人修正或接受了什么。字段清单是初稿，待对照 Candata 界面和导入模板定稿。
+所有模块共用一份 shipment JSON，它也是 Flow 状态的主体：`header` 给填表模块，`lines` 给 Excel 模块，`email` 标明这票货来自哪封 Gmail 邮件。每个字段带 `source` 标明来自哪份单据（`bl`、`ci`、`emf`、取自邮件正文的 `email`，或复核时由人修正的 `human`），`review` 记录校验失败后人修正或接受了什么。多份单据都会给出的字段（`bl_number`、`packages`、`gross_weight`、`consignee`）带有 `found`，记录每份单据各自读到的值，供校验程序比对；`value` 是核对员选定的值。每条校验问题有 `accepted` 标记，表示人在复核时对这组具体数值选择了接受。字段清单是初稿，待对照 Candata 界面和导入模板定稿。
 
 | 字段 | 来源 | 用途 |
 | --- | --- | --- |
