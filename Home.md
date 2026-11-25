@@ -4,6 +4,7 @@ Fills Candata CAD entries from B/L, commercial invoice and EMF documents receive
 
 ## Pages
 
+- [Pipeline](Pipeline): one-page chart of the flow, from email to just before submission
 - [Design](Design): system design, English (source of truth)
 - [Design (中文)](Design-zh): Chinese version
 
