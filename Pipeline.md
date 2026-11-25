@@ -5,7 +5,7 @@ One shipment, from the email to just before submission. Details are in [Design](
 ```mermaid
 flowchart TD
     subgraph fetch["python main.py fetch"]
-        A[Gmail label] --> B["inbox/&lt;shipment&gt;/<br/>PDFs + email.json"]
+        A[Gmail label] --> B["inbox folder, one per shipment<br/>PDFs + email.json"]
     end
 
     subgraph extract["python main.py extract (any computer)"]
