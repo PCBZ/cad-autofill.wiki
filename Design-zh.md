@@ -139,7 +139,7 @@ note = "freight 20.00 is on the invoice total but not a line"
 - agent 的 role、goal、backstory 和任务描述放在各 crew 的 `config/agents.toml`、`config/tasks.toml`，由代码用 `tomllib` 读取后传给 CrewAI 的 `Agent` 和 `Task`，不使用 CrewAI 基于 YAML 的 `@CrewBase` 加载方式；每个 agent 用哪个模型写在 `settings.toml`。
 - 所有模型都走 OpenRouter，只用一个 `OPENROUTER_API_KEY`。CrewAI 的 `LLM` 类通过 LiteLLM（`crewai[litellm]`）调用 OpenRouter，模型名写成 `openrouter/<vendor>/<model>`：抽取 Crew 用 `openrouter/anthropic/claude-haiku-5.5`。换其他厂商的模型只改 `settings.toml`。
 - 在 OpenRouter 账号的隐私设置里只允许不用提示词训练的提供方，并给 key 设额度上限。
-- 关闭遥测和 tracing：`.env` 里设 `CREWAI_DISABLE_TELEMETRY=true`、`OTEL_SDK_DISABLED=true`、`CREWAI_TRACING_ENABLED=false`。tracing 记录可能包含提示词和单据内容，不能上传。关闭 tracing 不会阻止模型 API 调用发送单据文字。
+- 关闭遥测和 tracing：`.env` 里设 `CREWAI_DISABLE_TELEMETRY=true`、`OTEL_SDK_DISABLED=true`、`CREWAI_TRACING_ENABLED=false`，再加 `CREWAI_DISABLE_VERSION_CHECK=true`（否则 CrewAI 每次运行都会访问 pypi.org）；`main.py` 会自己设置这四项。`tools/check_crewai_offline.py` 在屏蔽外部连接的情况下跑一个 Crew，一旦尝试外连就报错。tracing 记录可能包含提示词和单据内容，不能上传。关闭 tracing 不会阻止模型 API 调用发送单据文字。
 - 在 `settings.toml` 显式配置 `mailbox_provider`、邮箱/文件夹、发件人、主题、日期范围和附件筛选条件；凭据放在 `.env` 或安全凭据存储中，不进源代码库。邮箱权限限定为只读，按需运行查询。匹配的 PDF 附件暂存到 `inbox/`，不下载无关邮件。只有公司批准 AI 提供方及数据处理条款后，才可启用 `approved_cloud`；缺少审批或配置时停止处理。默认不把邮件正文作为 AI 输入。
 - Gmail 连接使用 OAuth 用户授权，并申请满足需求的最小只读权限；单独的 Google API key 不能授权读取私人邮箱。申请/更新邮箱授权令牌前，界面必须明确提示将访问哪个公司邮箱、所需权限和用途，并要求用户明确确认。单独的“测试连接”操作只验证 OAuth 令牌和访问权限，不列出邮件、不读取正文、不下载附件；结果只显示成功/失败及授权邮箱地址。查询邮件、下载附件和向 AI 发送附件/文字分别弹出确认。查询前确认筛选条件及结果数量上限；查询后另行确认匹配附件清单再下载；AI 确认明确指出提供方，并说明客户单据将离开邮箱/本机。取消后不得读取或上传数据。
 
