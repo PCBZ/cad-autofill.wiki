@@ -344,8 +344,8 @@ cad-autofill/
 ├── main.py
 ├── requirements-extract.txt
 ├── requirements-fill.txt
-└── .env                     # OPENROUTER_API_KEY、CREWAI_DISABLE_TELEMETRY、OTEL_SDK_DISABLED、
-                             # CREWAI_TRACING_ENABLED；不进版本库
+└── .env                     # OPENROUTER_API_KEY、CREWAI_DISABLE_TELEMETRY、
+                             # CREWAI_TRACING_ENABLED、CREWAI_DISABLE_VERSION_CHECK；不进版本库
 ```
 
 `header_fields.toml` 示例：
